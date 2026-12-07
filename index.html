@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ADIT INGIN SARJANA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-orange: #ea7d1e;
+            --brand-orange-dark: #c9640c;
+            --brand-orange-light: #fff3e6;
+            --bg-canvas-grey: #dfdfdf;
+            --ink-dark: #1f2937;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-canvas-grey);
+            color: var(--ink-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Bar Oranye ala Portal Akademik */
+        .top-header-bar {
+            background: linear-gradient(90deg, #ea7d1e 0%, #f28c28 55%, #de6e10 100%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top-header-bar::after {
+            content: "";
+            position: absolute;
+            right: -20px;
+            top: -25px;
+            width: 380px;
+            height: 140px;
+            background:
+                repeating-radial-gradient(
+                    circle at 85% 45%,
+                    rgba(110, 42, 0, 0.18) 0px,
+                    rgba(110, 42, 0, 0.18) 1.5px,
+                    transparent 1.5px,
+                    transparent 6px
+                ),
+                repeating-linear-gradient(
+                    -22deg,
+                    rgba(120, 48, 0, 0.12) 0px,
+                    rgba(120, 48, 0, 0.12) 2px,
+                    transparent 2px,
+                    transparent 8px
+                );
+            pointer-events: none;
+        }
+
+        /* Kartu Putih ala Portal Mahasiswa */
+        .portal-card {
+            background: #ffffff;
+            border-radius: 22px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+            border: 1px solid #e5e7eb;
+        }
+
+        /* Pita Oranye Vertikal Menonjol ke Atas */
+        .orange-ribbon {
+            background: linear-gradient(180deg, #f28522 0%, #e47412 100%);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+            border-radius: 3px;
+        }
+
+        /* Tombol Oranye ala Tombol Login Portal */
+        .btn-orange {
+            background: linear-gradient(180deg, #f38c26 0%, #df6f10 100%);
+            color: #ffffff;
+            border: 1px solid #c85f08;
+            box-shadow: 0 3px 8px rgba(224, 113, 18, 0.35);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .btn-orange:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        .btn-orange:active {
+            transform: translateY(1px);
+        }
+
+        /* Bingkai Arena Game */
+        .arena-wrapper {
+            background: #ffffff;
+            border: 2px solid #d1d5db;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.09);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .arena-wrapper.fever-active {
+            border-color: #ea7d1e;
+            box-shadow: 0 0 24px rgba(234, 125, 30, 0.45);
+        }
+
+        .arena-wrapper.shake {
+            animation: arenaShake 0.32s cubic-bezier(.36,.07,.19,.97) both;
+            border-color: #ef4444;
+        }
+
+        /* Animasi Stempel Menghantam Kartu Akhir */
+        @keyframes stampSlam {
+            0% {
+                opacity: 0;
+                transform: scale(2.8) rotate(-18deg);
+            }
+            65% {
+                opacity: 1;
+                transform: scale(0.92) rotate(-7deg);
+            }
+            82% {
+                transform: scale(1.05) rotate(-9deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(-8deg);
+            }
+        }
+
+        .stamp-badge {
+            animation: stampSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            border-width: 3px;
+            border-style: double;
+            letter-spacing: 0.08em;
+        }
+
+        @keyframes arenaShake {
+            10%, 90% { transform: translate3d(-3px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-5px, 0, 0); }
+            40%, 60% { transform: translate3d(5px, 0, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HALAMAN PEMBUKA FULLSCREEN ALA PORTAL MAHASISWA -->
+    <div id="portalLandingScreen" class="fixed inset-0 bg-[#e2e2e2] z-50 flex flex-col justify-between transition-opacity duration-300">
+        <!-- Header Oranye Full Width -->
+        <div class="top-header-bar w-full px-4 sm:px-8 py-2.5 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-3.5 z-10">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white shadow-sm flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 64 64" class="w-9 h-9">
+                        <polygon points="32,4 60,32 32,60 4,32" fill="#111827"/>
+                        <circle cx="32" cy="32" r="18" fill="#ffffff"/>
+                        <polygon points="32,14 48,42 16,42" fill="#111827"/>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <div class="text-white font-extrabold text-sm sm:text-base tracking-wide uppercase drop-shadow-sm">
+                        ADIT INGIN SARJANA
+                    </div>
+                    <div class="text-orange-100 text-[11px] sm:text-xs font-bold tracking-wider uppercase">
+                        SISTEM INFORMASI AKADEMIK
+                    </div>
+                </div>
+            </div>
+            <div id="landingClock" class="font-mono-code text-white/95 text-xs sm:text-sm font-bold tracking-wide drop-shadow-sm z-10">
+                02-Dec-2026 17:16:55
+            </div>
+        </div>
+
+        <!-- Kartu Tengah Portal -->
+        <div class="flex-1 flex items-center justify-center p-4 pt-12">
+            <div class="portal-card w-full max-w-[500px] px-6 sm:px-8 py-7 sm:py-8 relative">
+                <div class="flex gap-5 sm:gap-7 items-stretch">
+                    <!-- Pita Oranye Vertikal Menonjol ke Atas -->
+                    <div class="orange-ribbon w-28 sm:w-36 shrink-0 -mt-14 mb-1 py-6 px-3 flex flex-col items-center justify-center text-center">
+                        <div>
+                            <svg viewBox="0 0 64 64" class="w-20 h-20 sm:w-24 sm:h-24 mx-auto">
+                                <polygon points="32,4 60,32 32,60 4,32" fill="#111827"/>
+                                <circle cx="32" cy="32" r="18" fill="#ffffff"/>
+                                <polygon points="32,14 48,42 16,42" fill="#111827"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Pertanyaan Konfirmasi & Tombol SIAP -->
+                    <div class="flex-1 min-w-0 flex flex-col justify-between py-1">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-gray-800 tracking-tight uppercase leading-tight">
+                                PORTAL<br>MAHASISWA
+                            </h2>
+
+                            <div class="mt-4 p-3.5 rounded-lg bg-gray-50 border border-gray-200 text-center">
+                                <p class="text-xs sm:text-sm font-extrabold text-gray-800 tracking-wide uppercase leading-relaxed">
+                                    SIAP BANTU ADIT SARJANA?
+                                </p>
+                            </div>
+                        </div>
+
+                        <button id="readyPortalBtn" class="btn-orange w-full mt-6 py-3 rounded-md font-extrabold text-sm tracking-widest uppercase cursor-pointer">
+                            SIAP
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="py-3 text-center text-[11px] font-medium text-gray-500">
+            Portal Akademik • Adit Ingin Sarjana
+        </div>
+    </div>
+
+    <!-- Top Header Bar Game -->
+    <header class="top-header-bar w-full px-3 sm:px-6 py-2 flex items-center justify-between z-20 shrink-0">
+        <div class="flex items-center gap-3 z-10">
+            <!-- Kotak Logo Putih ala Portal -->
+            <div class="w-10 h-10 sm:w-11 sm:h-11 bg-white shadow-sm flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 64 64" class="w-8 h-8">
+                    <polygon points="32,4 60,32 32,60 4,32" fill="#111827"/>
+                    <circle cx="32" cy="32" r="18" fill="#ffffff"/>
+                    <polygon points="32,14 48,42 16,42" fill="#111827"/>
+                </svg>
+            </div>
+            <div class="leading-tight">
+                <h1 class="text-white font-extrabold text-sm sm:text-base tracking-wide uppercase drop-shadow-sm">
+                    ADIT INGIN SARJANA
+                </h1>
+                <p class="text-orange-100 text-[10px] sm:text-[11px] font-bold tracking-wider uppercase">
+                    SISTEM INFORMASI AKADEMIK ADIT
+                </p>
+            </div>
+        </div>
+
+        <!-- Jam Real-time & Tombol Kontrol -->
+        <div class="flex items-center gap-2.5 z-10">
+            <div id="liveClock" class="hidden md:block font-mono-code text-white/95 text-xs font-bold tracking-wide drop-shadow-sm mr-1">
+                02-Dec-2026 17:16:55
+            </div>
+            <button id="pauseBtn" title="Jeda / Lanjut (P)" class="hidden bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg backdrop-blur-sm transition cursor-pointer">
+                ⏸️
+            </button>
+            <button id="soundToggle" title="Suara Efek" class="bg-white/20 hover:bg-white/30 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg backdrop-blur-sm transition flex items-center gap-1 cursor-pointer">
+                <span id="soundIcon">🔊</span>
+                <span class="hidden sm:inline">SFX</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama Game -->
+    <main class="flex-1 w-full max-w-[580px] mx-auto px-3 sm:px-4 py-3 sm:py-4 flex flex-col justify-center">
+
+        <!-- Panel Status Skor, IPK, Semester, & Kehadiran (Tampil saat bermain) -->
+        <section id="hudPanel" class="hidden bg-white rounded-xl border border-gray-200 shadow-sm px-3.5 py-2.5 mb-3">
+            <div class="grid grid-cols-4 gap-1.5 text-center items-center">
+                <div class="bg-orange-50/80 rounded-lg py-1.5 px-1.5 border border-orange-100">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Skor</div>
+                    <div id="scoreVal" class="font-mono-code text-base sm:text-xl font-extrabold text-[#ea7d1e]">0</div>
+                </div>
+                <div class="bg-emerald-50/70 rounded-lg py-1.5 px-1.5 border border-emerald-100">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500">IPK</div>
+                    <div id="ipkVal" class="font-mono-code text-base sm:text-xl font-extrabold text-emerald-700">0.00</div>
+                </div>
+                <div class="bg-gray-50 rounded-lg py-1.5 px-1.5 border border-gray-200">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Semester</div>
+                    <div id="levelVal" class="font-mono-code text-base sm:text-xl font-extrabold text-gray-800">1</div>
+                </div>
+                <div class="bg-orange-50/80 rounded-lg py-1.5 px-1.5 border border-orange-100">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Rekor</div>
+                    <div id="highScoreVal" class="font-mono-code text-base sm:text-xl font-extrabold text-[#c9640c]">0</div>
+                </div>
+            </div>
+
+            <!-- Bar Kehadiran & Status Mode -->
+            <div class="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold text-gray-600 uppercase tracking-wider">Kehadiran:</span>
+                    <div id="livesContainer" class="flex items-center gap-1.5">
+                        <span class="w-4 h-2 rounded-full bg-emerald-500 transition-all duration-300"></span>
+                        <span class="w-4 h-2 rounded-full bg-emerald-500 transition-all duration-300"></span>
+                        <span class="w-4 h-2 rounded-full bg-emerald-500 transition-all duration-300"></span>
+                    </div>
+                </div>
+                <div id="statusBadge" class="font-mono-code text-[11px] font-bold text-gray-500 truncate">
+                    SIAP KULIAH
+                </div>
+            </div>
+        </section>
+
+        <!-- Arena Bermain (Canvas) -->
+        <section id="canvasFrame" class="arena-wrapper relative w-full h-[74dvh] min-h-[470px] max-h-[670px] rounded-2xl overflow-hidden">
+            <canvas id="gameCanvas" class="w-full h-full block"></canvas>
+
+            <!-- OVERLAY 1: LAYAR AWAL ALA PORTAL MAHASISWA (TANPA LOGIN) -->
+            <div id="startOverlay" class="absolute inset-0 bg-[#e2e2e2] flex items-center justify-center p-4 pt-9 z-10 transition-opacity duration-200">
+                <div class="portal-card w-full max-w-[445px] px-5 sm:px-7 py-6 relative">
+                    <div class="flex gap-4 sm:gap-5 items-stretch">
+                        <!-- Pita Oranye Vertikal Menonjol ke Atas -->
+                        <div class="orange-ribbon w-24 sm:w-28 shrink-0 -mt-12 mb-1 py-5 px-2.5 flex flex-col items-center justify-center text-center">
+                            <div>
+                                <svg viewBox="0 0 64 64" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto">
+                                    <polygon points="32,4 60,32 32,60 4,32" fill="#111827"/>
+                                    <circle cx="32" cy="32" r="18" fill="#ffffff"/>
+                                    <polygon points="32,14 48,42 16,42" fill="#111827"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Konten Kanan Portal -->
+                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-extrabold text-gray-800 tracking-tight uppercase leading-tight">
+                                    PORTAL<br>ADIT SARJANA
+                                </h2>
+                                <p class="text-[11px] text-gray-500 mt-1.5 leading-snug">
+                                    Geser layar atau tekan <strong class="text-gray-700">Kiri / Kanan</strong> untuk menggerakkan Adit.
+                                </p>
+
+                                <!-- Panduan Item Ringkas -->
+                                <div class="mt-3 space-y-1.5 text-[11px]">
+                                    <div class="flex items-center justify-between gap-2 bg-emerald-50 text-emerald-900 px-2.5 py-1.5 rounded-lg border border-emerald-200/80">
+                                        <div class="flex items-center gap-1.5 font-bold">
+                                            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                                            <span>Mata Kuliah</span>
+                                        </div>
+                                        <span class="font-mono-code text-[10px] font-extrabold text-emerald-700 shrink-0">+10 / ★+25</span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between gap-2 bg-rose-50 text-rose-900 px-2.5 py-1.5 rounded-lg border border-rose-200/80">
+                                        <div class="flex items-center gap-1.5 font-bold">
+                                            <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+                                            <span>Bolos / Alpa / Malas</span>
+                                        </div>
+                                        <span class="font-mono-code text-[10px] font-extrabold text-rose-700 shrink-0">-1 Hadir</span>
+                                    </div>
+
+                                    <div class="grid grid-cols-3 gap-1 pt-0.5 text-center">
+                                        <div class="bg-amber-50 border border-amber-200/80 rounded-lg py-1 px-1">
+                                            <div class="text-xs leading-none">🚬</div>
+                                            <div class="text-[9px] font-extrabold text-amber-900 mt-0.5">Rokok</div>
+                                        </div>
+                                        <div class="bg-sky-50 border border-sky-200/80 rounded-lg py-1 px-1">
+                                            <div class="text-xs leading-none">🛡️</div>
+                                            <div class="text-[9px] font-extrabold text-sky-900 mt-0.5">Absen</div>
+                                        </div>
+                                        <div class="bg-orange-50 border border-orange-200/80 rounded-lg py-1 px-1">
+                                            <div class="text-xs leading-none">🔥</div>
+                                            <div class="text-[9px] font-extrabold text-orange-900 mt-0.5">Ambis 2x</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button id="startBtn" class="btn-orange w-full mt-4 py-2.5 rounded-md font-extrabold text-xs sm:text-sm tracking-wider uppercase cursor-pointer">
+                                MULAI KULIAH
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OVERLAY 2: LAYAR JEDA (PAUSE) -->
+            <div id="pauseOverlay" class="hidden absolute inset-0 bg-black/35 backdrop-blur-[2px] flex items-center justify-center p-4 z-10">
+                <div class="portal-card w-full max-w-[320px] p-5 text-center">
+                    <div class="text-3xl mb-1">⏸️</div>
+                    <h2 class="text-base font-extrabold text-gray-800 uppercase">KULIAH DIJEDA</h2>
+                    <p class="text-xs text-gray-500 mt-1 mb-4">Adit sedang istirahat sejenak.</p>
+                    <button id="resumeBtn" class="btn-orange w-full py-2.5 rounded-xl font-extrabold text-sm uppercase cursor-pointer">
+                        LANJUTKAN KULIAH
+                    </button>
+                </div>
+            </div>
+
+            <!-- OVERLAY 3: LAYAR GAME OVER / LULUS WISUDA -->
+            <div id="gameOverOverlay" class="hidden absolute inset-0 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4 z-10">
+                <div id="endCard" class="portal-card w-full max-w-[395px] p-5 sm:p-6 relative overflow-hidden">
+                    <!-- Stempel Dinamis (LULUS / KENA SP) -->
+                    <div id="endStamp" class="stamp-badge absolute top-4 right-4 px-2.5 py-1 rounded-md font-mono-code font-extrabold text-xs uppercase pointer-events-none select-none">
+                        KENA SP!
+                    </div>
+
+                    <div class="flex items-center gap-2.5 border-b border-gray-100 pb-3 mb-3 pr-24">
+                        <span id="endIcon" class="text-3xl">📉</span>
+                        <div>
+                            <h2 id="endTitle" class="text-base font-extrabold text-rose-600 uppercase leading-tight">ADIT KENA SP!</h2>
+                            <p id="predicateText" class="text-[11px] font-bold text-[#ea7d1e]">Predikat: Memuaskan</p>
+                        </div>
+                    </div>
+
+                    <!-- Komentar Dosen / Ucapan Wisuda -->
+                    <div id="endQuoteBox" class="mb-3 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-800 italic text-center">
+                        "ADUH DIT JANGAN NGURUS WAE MOTOR"
+                    </div>
+
+                    <div class="flex justify-center mb-2">
+                        <span id="newRecordBadge" class="hidden bg-orange-100 text-[#c9640c] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
+                            🏆 Rekor Baru Tercapai!
+                        </span>
+                    </div>
+
+                    <!-- Ringkasan Skor & IPK -->
+                    <div class="grid grid-cols-3 gap-2 mb-3 text-center">
+                        <div class="bg-gray-50 border border-gray-200 rounded-xl p-2">
+                            <div class="text-[10px] font-bold text-gray-400 uppercase">Skor</div>
+                            <div id="finalScore" class="font-mono-code text-lg font-extrabold text-gray-800">0</div>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2">
+                            <div class="text-[10px] font-bold text-emerald-700 uppercase">IPK Akhir</div>
+                            <div id="finalIpk" class="font-mono-code text-lg font-extrabold text-emerald-700">0.00</div>
+                        </div>
+                        <div class="bg-orange-50 border border-orange-200 rounded-xl p-2">
+                            <div class="text-[10px] font-bold text-[#c9640c] uppercase">Status</div>
+                            <div id="finalLevel" class="font-mono-code text-sm sm:text-base font-extrabold text-[#ea7d1e]">SEM 1</div>
+                        </div>
+                    </div>
+
+                    <!-- Rekap Mata Kuliah Lulus -->
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5 mb-4">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1.5 text-center">
+                            Transkrip Mata Kuliah Lulus
+                        </div>
+                        <div id="matkulSummary" class="flex flex-wrap justify-center gap-1.5 max-h-24 overflow-y-auto"></div>
+                    </div>
+
+                    <button id="restartBtn" class="btn-orange w-full py-3 rounded-xl font-extrabold text-sm tracking-wide uppercase cursor-pointer">
+                        KULIAH LAGI
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Ringkas -->
+        <footer class="mt-3 text-center text-[11px] font-medium text-gray-500">
+            Adit Ingin Sarjana • Kurikulum Semester 1–8
+        </footer>
+    </main>
+
+    <script>
+        /**
+         * ============================================================================
+         * ADIT INGIN SARJANA - Kurikulum Semester 1 - 8 & Mata Kuliah Pilihan
+         * ============================================================================
+         */
+
+        // --- 1. SISTEM AUDIO WEB AUDIO API ---
+        class SoundEffects {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) {
+                        this.ctx = new AudioContext();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, duration, vol = 0.1, slideFreq = null) {
+                if (this.muted || !this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    if (slideFreq) {
+                        osc.frequency.exponentialRampToValueAtTime(slideFreq, this.ctx.currentTime + duration);
+                    }
+                    gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch (e) {}
+            }
+
+            playCatch(combo = 1, isGold = false) {
+                const base = isGold ? 660 : 480;
+                const pitchBoost = Math.min(combo * 24, 340);
+                this.playTone(base + pitchBoost, 'sine', 0.13, 0.1, base + pitchBoost + 240);
+            }
+
+            playPowerup() {
+                this.playTone(523.25, 'triangle', 0.1, 0.11);
+                setTimeout(() => this.playTone(659.25, 'triangle', 0.1, 0.11), 65);
+                setTimeout(() => this.playTone(783.99, 'triangle', 0.18, 0.12), 130);
+            }
+
+            playAmbisStart() {
+                this.playTone(587.33, 'sine', 0.12, 0.12);
+                setTimeout(() => this.playTone(880, 'sine', 0.25, 0.14), 90);
+            }
+
+            playHit() {
+                this.playTone(170, 'sawtooth', 0.28, 0.14, 55);
+            }
+
+            playLevelUp() {
+                const notes = [440, 554.37, 659.25, 880];
+                notes.forEach((n, idx) => {
+                    setTimeout(() => this.playTone(n, 'sine', 0.16, 0.1), idx * 75);
+                });
+            }
+
+            playGameOver() {
+                const notes = [360, 310, 260, 190];
+                notes.forEach((n, idx) => {
+                    setTimeout(() => this.playTone(n, 'sawtooth', 0.22, 0.11), idx * 125);
+                });
+            }
+
+            playStampThud() {
+                this.playTone(110, 'triangle', 0.18, 0.2, 45);
+            }
+
+            playGraduationFanfare() {
+                // Melodi Wisuda (Gaudeamus Igitur / Fanfare Kemenangan)
+                const melody = [
+                    { f: 523.25, d: 0.18, t: 0 },    // C5
+                    { f: 659.25, d: 0.18, t: 160 },  // E5
+                    { f: 783.99, d: 0.18, t: 320 },  // G5
+                    { f: 1046.5, d: 0.35, t: 480 },  // C6
+                    { f: 880.00, d: 0.20, t: 820 },  // A5
+                    { f: 1046.5, d: 0.55, t: 1020 }  // C6 panjang
+                ];
+                melody.forEach(note => {
+                    setTimeout(() => this.playTone(note.f, 'triangle', note.d, 0.15), note.t);
+                });
+            }
+        }
+
+        const audio = new SoundEffects();
+
+        // --- 2. ELEMEN DOM ---
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const canvasFrame = document.getElementById('canvasFrame');
+
+        const scoreValEl = document.getElementById('scoreVal');
+        const ipkValEl = document.getElementById('ipkVal');
+        const levelValEl = document.getElementById('levelVal');
+        const highScoreValEl = document.getElementById('highScoreVal');
+        const livesContainer = document.getElementById('livesContainer');
+        const statusBadge = document.getElementById('statusBadge');
+        const hudPanel = document.getElementById('hudPanel');
+        const liveClockEl = document.getElementById('liveClock');
+        const landingClockEl = document.getElementById('landingClock');
+        const portalLandingScreen = document.getElementById('portalLandingScreen');
+        const readyPortalBtn = document.getElementById('readyPortalBtn');
+
+        const startOverlay = document.getElementById('startOverlay');
+        const pauseOverlay = document.getElementById('pauseOverlay');
+        const gameOverOverlay = document.getElementById('gameOverOverlay');
+        const startBtn = document.getElementById('startBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resumeBtn = document.getElementById('resumeBtn');
+        const soundToggle = document.getElementById('soundToggle');
+        const soundIcon = document.getElementById('soundIcon');
+
+        const finalScoreEl = document.getElementById('finalScore');
+        const finalIpkEl = document.getElementById('finalIpk');
+        const finalLevelEl = document.getElementById('finalLevel');
+        const predicateTextEl = document.getElementById('predicateText');
+        const newRecordBadge = document.getElementById('newRecordBadge');
+        const matkulSummaryEl = document.getElementById('matkulSummary');
+
+        function updateLiveClock() {
+            const now = new Date();
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const day = String(now.getDate()).padStart(2, '0');
+            const mon = months[now.getMonth()];
+            const year = now.getFullYear();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            const formatted = `${day}-${mon}-${year} ${hh}:${mm}:${ss}`;
+            if (liveClockEl) liveClockEl.textContent = formatted;
+            if (landingClockEl) landingClockEl.textContent = formatted;
+        }
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
+
+        readyPortalBtn.addEventListener('click', () => {
+            audio.init();
+            audio.playPowerup();
+            portalLandingScreen.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                portalLandingScreen.classList.add('hidden');
+                resizeCanvas();
+                draw();
+            }, 280);
+        });
+        const endStampEl = document.getElementById('endStamp');
+        const endIconEl = document.getElementById('endIcon');
+        const endTitleEl = document.getElementById('endTitle');
+        const endQuoteBoxEl = document.getElementById('endQuoteBox');
+
+        // --- 3. PEMUATAN GAMBAR ADIT (aditmangap.png) ---
+        const aditSprite = {
+            image: null,
+            loaded: false
+        };
+
+        function processAditSticker(img) {
+            try {
+                const offscreen = document.createElement('canvas');
+                offscreen.width = img.naturalWidth || img.width;
+                offscreen.height = img.naturalHeight || img.height;
+                const octx = offscreen.getContext('2d');
+                octx.drawImage(img, 0, 0);
+
+                const imgData = octx.getImageData(0, 0, offscreen.width, offscreen.height);
+                const data = imgData.data;
+                const w = offscreen.width;
+                const h = offscreen.height;
+
+                const isCornerDark =
+                    (data[0] < 35 && data[1] < 35 && data[2] < 35 && data[3] > 200) &&
+                    (data[(w - 1) * 4] < 35 && data[(w - 1) * 4 + 1] < 35 && data[(w - 1) * 4 + 2] < 35);
+
+                if (isCornerDark) {
+                    const visited = new Uint8Array(w * h);
+                    const queue = new Int32Array(w * h);
+                    let head = 0, tail = 0;
+
+                    const pushPixel = (x, y) => {
+                        if (x < 0 || x >= w || y < 0 || y >= h) return;
+                        const idx = y * w + x;
+                        if (visited[idx]) return;
+                        const p = idx * 4;
+                        if (data[p] < 48 && data[p + 1] < 48 && data[p + 2] < 48) {
+                            visited[idx] = 1;
+                            queue[tail++] = idx;
+                        }
+                    };
+
+                    for (let x = 0; x < w; x++) { pushPixel(x, 0); pushPixel(x, h - 1); }
+                    for (let y = 0; y < h; y++) { pushPixel(0, y); pushPixel(w - 1, y); }
+
+                    while (head < tail) {
+                        const curr = queue[head++];
+                        const cx = curr % w;
+                        const cy = (curr / w) | 0;
+                        data[curr * 4 + 3] = 0;
+                        pushPixel(cx + 1, cy);
+                        pushPixel(cx - 1, cy);
+                        pushPixel(cx, cy + 1);
+                        pushPixel(cx, cy - 1);
+                    }
+                    octx.putImageData(imgData, 0, 0);
+                }
+
+                aditSprite.image = offscreen;
+                aditSprite.loaded = true;
+            } catch (err) {
+                aditSprite.image = img;
+                aditSprite.loaded = true;
+            }
+        }
+
+        function loadAditImage() {
+            const img = new Image();
+            img.onload = () => processAditSticker(img);
+            img.src = 'aditmangap.png';
+        }
+        loadAditImage();
+
+        // --- 4. KURIKULUM MATA KULIAH SEMESTER 1 - 8 + MATA KULIAH PILIHAN ---
+        const CURRICULUM_BY_SEMESTER = {
+            1: ['PANCASILA', 'KEWARGANEGARAAN', 'MATEMATIKA', 'LOGIKA MAT.', 'ALPRO', 'DASAR SI', 'LINGKUNGAN'],
+            2: ['STATISTIKA', 'PEMROGRAMAN DASAR', 'MATDIS', 'ADS 1', 'TRANSFORMASI DIGITAL', 'BISNIS & MANAJEMEN'],
+            3: ['BASISDATA 1', 'IMK', 'PBO', 'ADS 2', 'ARSITEKTUR KOMP.', 'MANAJEMEN SI'],
+            4: ['RPL', 'STRUKTUR DATA', 'MANPRO SI', 'SISTEM OPERASI', 'MANAJEMEN PROSES', 'BASISDATA 2'],
+            5: ['PSDE', 'BI', 'MANRISK', 'INGGRIS 1', 'JARKOM', 'SIS'],
+            6: ['MULTIMEDIA', 'DATA MINING', 'TATA KELOLA TI', 'PELAYANAN TI', 'SI BERBASIS WEB', 'SOA', 'CRM', 'ARSITEKTUR ENTERPRISE', 'PENGELOLAAN PENGETAHUAN', 'MANAJEMEN PEMASARAN'],
+            7: ['AGAMA', 'BERPIKIR KREATIF', 'PRA-TA', 'INGGRIS 2', 'B. INDONESIA', 'ANALISA KUANTITATIF', 'ETIKA PROFESI', 'PRAKTIK KERJA', 'KRIPTOGRAFI', 'MANAJEMEN DATA', 'PENGUJIAN PL'],
+            8: ['SI PERUSAHAAN', 'TUGAS AKHIR', 'INGGRIS 3', 'PEMBELAJARAN MESIN', 'KECERDASAN BUATAN', 'PROSES MINING', 'BASIS DATA NON RELASIONAL']
+        };
+
+        const BOLOS_LABELS = ['BOLOS', 'ALPA', 'MALAS', 'REBAHAN', 'TITIP'];
+        const DOSEN_QUESTIONS = ['REVISI BAB 1', 'MANA DATANYA?', 'COBA JELASKAN!', 'BELUM ACC'];
+        const FAIL_QUOTES = [
+            '"ADUH DIT JANGAN NGURUS WAE MOTOR"'
+        ];
+        const GRADUATION_QUOTES = [
+            '"Selamat! Akhirnya Adit resmi menyandang gelar Sarjana!"',
+            '"Perjuangan dari Semester 1 sampai Sidang Akhir terbayar lunas!"',
+            '"Dosen penguji langsung ketok palu: LULUS TANPA REVISI!"'
+        ];
+        const STORAGE_KEY = 'adit_ingin_sarjana_highscore_v1';
+
+        // Ambang batas skor untuk setiap semester (tempo diperlambat, khususnya Semester 5 lebih lama)
+        const SEMESTER_THRESHOLDS = [
+            { sem: 1, minScore: 0 },
+            { sem: 2, minScore: 320 },
+            { sem: 3, minScore: 660 },
+            { sem: 4, minScore: 1020 },
+            { sem: 5, minScore: 1400 },
+            { sem: 6, minScore: 2050 },
+            { sem: 7, minScore: 2500 },
+            { sem: 8, minScore: 3000 }
+        ];
+
+        const SIDANG_TRIGGER_SCORE = 3450; // Skor memicu Babak Puncak Sidang Skripsi
+        const ACC_TARGET = 3; // Butuh 3 stempel ACC untuk Wisuda Sarjana
+
+        function computeSemesterFromScore(score) {
+            for (let i = SEMESTER_THRESHOLDS.length - 1; i >= 0; i--) {
+                if (score >= SEMESTER_THRESHOLDS[i].minScore) {
+                    return SEMESTER_THRESHOLDS[i].sem;
+                }
+            }
+            return 1;
+        }
+
+        function getCoursesForSemester(sem) {
+            if (CURRICULUM_BY_SEMESTER[sem]) return CURRICULUM_BY_SEMESTER[sem];
+            return CURRICULUM_BY_SEMESTER[8];
+        }
+
+        const state = {
+            running: false,
+            paused: false,
+            score: 0,
+            level: 1,
+            highScore: parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10),
+            lives: 3,
+            maxLives: 3,
+            combo: 0,
+            shieldTimer: 0,
+            speedBoostTimer: 0,
+            feverTimer: 0,
+            lastTime: 0,
+            spawnTimer: 0,
+            gridOffset: 0,
+            items: [],
+            particles: [],
+            floatingTexts: [],
+            courseDeck: [],
+            caughtCounts: {},
+            // State Sidang Skripsi & Cutscene Akhir
+            sidangMode: false,
+            accCount: 0,
+            cutscene: null // { type: 'win' | 'lose', timer: 0, duration: 2.8, togaY: -80, flashAlpha: 0, spPapers: [] }
+        };
+
+        highScoreValEl.textContent = state.highScore;
+
+        function getNextCourseName() {
+            const currentPool = getCoursesForSemester(state.level);
+            if (state.courseDeck.length === 0) {
+                state.courseDeck = [...currentPool];
+                for (let i = state.courseDeck.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [state.courseDeck[i], state.courseDeck[j]] = [state.courseDeck[j], state.courseDeck[i]];
+                }
+            }
+            return state.courseDeck.pop();
+        }
+
+        function calculateIPK(score) {
+            const ipk = Math.min(4.00, (score / 3200) * 4.00);
+            return ipk.toFixed(2);
+        }
+
+        function getPredicate(ipkNum) {
+            if (ipkNum >= 3.85) return 'Summa Cumlaude 🏆';
+            if (ipkNum >= 3.51) return 'Cumlaude (Dengan Pujian) 🎓';
+            if (ipkNum >= 3.01) return 'Sangat Memuaskan 🌟';
+            if (ipkNum >= 2.50) return 'Memuaskan 👍';
+            return 'Perlu Mengulang Semester 📚';
+        }
+
+        // Karakter Pemain (Adit)
+        const player = {
+            x: 0,
+            y: 0,
+            size: 82,
+            speed: 520,
+            vx: 0,
+            tilt: 0,
+            eatScale: 1
+        };
+
+        const keys = { left: false, right: false };
+        let pointerActive = false;
+        let targetPointerX = null;
+
+        // --- 5. RESIZE RESPONSIF ---
+        function resizeCanvas() {
+            const rect = canvasFrame.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            player.size = Math.max(72, Math.min(92, rect.width * 0.19));
+            player.y = rect.height - (player.size * 0.56);
+            if (player.x === 0) {
+                player.x = rect.width / 2;
+            } else {
+                const half = player.size / 2;
+                player.x = Math.max(half + 6, Math.min(rect.width - half - 6, player.x));
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // --- 6. KONTROL INPUT (KEYBOARD & SENTUH) ---
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+                keys.left = true;
+                targetPointerX = null;
+            }
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+                keys.right = true;
+                targetPointerX = null;
+            }
+            if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && state.running) {
+                togglePause();
+            }
+            if ((e.key === ' ' || e.key === 'Enter') && !state.running) {
+                startGame();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+        });
+
+        function updatePointerPos(clientX) {
+            const rect = canvas.getBoundingClientRect();
+            targetPointerX = clientX - rect.left;
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            if (!state.running || state.paused) return;
+            pointerActive = true;
+            updatePointerPos(e.clientX);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!state.running || state.paused || !pointerActive) return;
+            updatePointerPos(e.clientX);
+        });
+
+        window.addEventListener('pointerup', () => {
+            pointerActive = false;
+        });
+
+        soundToggle.addEventListener('click', () => {
+            audio.muted = !audio.muted;
+            soundIcon.textContent = audio.muted ? '🔇' : '🔊';
+        });
+
+        function togglePause() {
+            if (!state.running) return;
+            state.paused = !state.paused;
+            if (state.paused) {
+                pauseOverlay.classList.remove('hidden');
+                pauseBtn.textContent = '▶️';
+            } else {
+                pauseOverlay.classList.add('hidden');
+                pauseBtn.textContent = '⏸️';
+                state.lastTime = performance.now();
+                requestAnimationFrame(gameLoop);
+            }
+        }
+
+        pauseBtn.addEventListener('click', togglePause);
+        resumeBtn.addEventListener('click', togglePause);
+
+        // --- 7. EFEK PARTIKEL & TEKS MELAYANG ---
+        function createBurst(x, y, color, count = 14) {
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                const speed = 70 + Math.random() * 170;
+                state.particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    radius: 2.5 + Math.random() * 3,
+                    color,
+                    alpha: 1,
+                    life: 0.4 + Math.random() * 0.25
+                });
+            }
+        }
+
+        function addFloatingText(x, y, text, color) {
+            state.floatingTexts.push({
+                x, y, text, color,
+                alpha: 1,
+                vy: -55,
+                life: 0.9
+            });
+        }
+
+        function triggerShake() {
+            canvasFrame.classList.remove('shake');
+            void canvasFrame.offsetWidth;
+            canvasFrame.classList.add('shake');
+        }
+
+        // --- 8. SPAWN ITEM KULIAH, BOLOS, & BONUS ---
+        function spawnItem() {
+            const width = canvasFrame.clientWidth;
+            const margin = 52;
+            const x = margin + Math.random() * (width - margin * 2);
+
+            let type = 'matkul';
+            let label = '';
+
+            // Fase Puncak: Sidang Skripsi
+            if (state.sidangMode) {
+                const roll = Math.random();
+                if (roll < 0.52) {
+                    type = 'acc';
+                    label = `✅ ACC! (${state.accCount + 1}/${ACC_TARGET})`;
+                } else if (roll < 0.90) {
+                    type = 'bolos';
+                    label = DOSEN_QUESTIONS[Math.floor(Math.random() * DOSEN_QUESTIONS.length)];
+                } else {
+                    type = 'rokok';
+                    label = '🚬 ROKOK';
+                }
+            } else if (state.feverTimer > 0) {
+                type = Math.random() < 0.35 ? 'gold' : 'matkul';
+                label = (type === 'gold' ? '★ ' : '') + getNextCourseName();
+            } else {
+                const roll = Math.random();
+                if (roll < 0.45) {
+                    type = 'matkul';
+                    label = getNextCourseName();
+                } else if (roll < 0.72) {
+                    type = 'bolos';
+                    label = BOLOS_LABELS[Math.floor(Math.random() * BOLOS_LABELS.length)];
+                } else if (roll < 0.85) {
+                    type = 'gold';
+                    label = '★ ' + getNextCourseName();
+                } else if (roll < 0.92) {
+                    type = 'rokok';
+                    label = '🚬 ROKOK';
+                } else if (roll < 0.97) {
+                    type = 'shield';
+                    label = '🛡️ ABSEN';
+                } else {
+                    if (state.lives < state.maxLives) {
+                        type = 'heal';
+                        label = '+1 HADIR';
+                    } else {
+                        type = 'rokok';
+                        label = '🚬 ROKOK';
+                    }
+                }
+            }
+
+            // Tempo jatuh lebih santai & bertahap
+            const baseSpeed = 140 + (state.level - 1) * 20;
+            const speedVariance = Math.random() * 45;
+
+            state.items.push({
+                x,
+                y: -30,
+                radius: 21,
+                type,
+                label,
+                vy: baseSpeed + speedVariance,
+                vx: type === 'bolos' ? (Math.random() - 0.5) * (40 + state.level * 10) : 0,
+                rotation: 0,
+                rotSpeed: type === 'bolos' ? (Math.random() - 0.5) * 4 : 0
+            });
+        }
+
+        // --- 9. UPDATE HUD ---
+        function updateHUD() {
+            scoreValEl.textContent = state.score;
+            ipkValEl.textContent = calculateIPK(state.score);
+            levelValEl.textContent = state.level;
+            highScoreValEl.textContent = state.highScore;
+
+            const bars = livesContainer.children;
+            for (let i = 0; i < bars.length; i++) {
+                if (i < state.lives) {
+                    bars[i].className = 'w-4 h-2 rounded-full bg-emerald-500 transition-all duration-300';
+                } else {
+                    bars[i].className = 'w-4 h-2 rounded-full bg-gray-200 transition-all duration-300';
+                }
+            }
+
+            if (state.cutscene) {
+                statusBadge.textContent = state.cutscene.type === 'win' ? '🎓 WISUDA SARJANA!' : '📉 KENA SP!';
+                statusBadge.className = `font-mono-code text-[11px] font-extrabold ${state.cutscene.type === 'win' ? 'text-emerald-600' : 'text-rose-600'}`;
+            } else if (state.sidangMode) {
+                statusBadge.textContent = `🎓 SIDANG SKRIPSI: ACC ${state.accCount}/${ACC_TARGET}`;
+                statusBadge.className = 'font-mono-code text-[11px] font-extrabold text-emerald-700';
+            } else if (state.feverTimer > 0) {
+                statusBadge.textContent = `🔥 AMBIS MODE (${state.feverTimer.toFixed(1)}s)`;
+                statusBadge.className = 'font-mono-code text-[11px] font-extrabold text-[#ea7d1e]';
+            } else if (state.speedBoostTimer > 0) {
+                statusBadge.textContent = `🚬 SEBAT MODE (${state.speedBoostTimer.toFixed(1)}s)`;
+                statusBadge.className = 'font-mono-code text-[11px] font-extrabold text-amber-600';
+            } else if (state.shieldTimer > 0) {
+                statusBadge.textContent = `🛡️ ABSEN AMAN (${state.shieldTimer.toFixed(1)}s)`;
+                statusBadge.className = 'font-mono-code text-[11px] font-extrabold text-sky-600';
+            } else if (state.combo >= 3) {
+                statusBadge.textContent = `⚡ COMBO ${state.combo}/10`;
+                statusBadge.className = 'font-mono-code text-[11px] font-extrabold text-emerald-600';
+            } else {
+                const sample = getCoursesForSemester(state.level).slice(0, 2).join(', ');
+                statusBadge.textContent = `SEM ${state.level}: ${sample}...`;
+                statusBadge.className = 'font-mono-code text-[11px] font-semibold text-gray-500';
+            }
+        }
+
+        // --- 10. KONTROL SIKLUS GAME ---
+        function startGame() {
+            audio.init();
+            resizeCanvas();
+
+            state.running = true;
+            state.paused = false;
+            state.score = 0;
+            state.level = 1;
+            state.lives = 3;
+            state.combo = 0;
+            state.shieldTimer = 0;
+            state.speedBoostTimer = 0;
+            state.feverTimer = 0;
+            state.spawnTimer = 0;
+            state.items = [];
+            state.particles = [];
+            state.floatingTexts = [];
+            state.courseDeck = [];
+            state.caughtCounts = {};
+            state.sidangMode = false;
+            state.accCount = 0;
+            state.cutscene = null;
+
+            player.x = canvasFrame.clientWidth / 2;
+            player.y = canvasFrame.clientHeight - (player.size * 0.56);
+            player.vx = 0;
+            player.tilt = 0;
+            player.eatScale = 1;
+            targetPointerX = null;
+
+            updateHUD();
+            hudPanel.classList.remove('hidden');
+            startOverlay.classList.add('hidden');
+            pauseOverlay.classList.add('hidden');
+            gameOverOverlay.classList.add('hidden');
+            pauseBtn.classList.remove('hidden');
+            pauseBtn.textContent = '⏸️';
+
+            addFloatingText(player.x, player.y - 55, 'SEMESTER 1 DIMULAI!', '#ea7d1e');
+            state.lastTime = performance.now();
+            requestAnimationFrame(gameLoop);
+        }
+
+        function triggerCutscene(type) {
+            state.cutscene = {
+                type,
+                timer: 0,
+                duration: type === 'win' ? 3.1 : 2.3,
+                togaY: -70,
+                flashAlpha: 0,
+                spPapers: []
+            };
+            state.items = [];
+
+            const width = canvasFrame.clientWidth;
+            const height = canvasFrame.clientHeight;
+
+            if (type === 'win') {
+                audio.playGraduationFanfare();
+                canvasFrame.classList.add('fever-active');
+                for (let b = 0; b < 4; b++) {
+                    setTimeout(() => {
+                        if (!state.running) return;
+                        createBurst(
+                            width * (0.2 + Math.random() * 0.6),
+                            height * (0.2 + Math.random() * 0.35),
+                            b % 2 === 0 ? '#ea7d1e' : '#10b981',
+                            22
+                        );
+                    }, b * 350);
+                }
+            } else {
+                audio.playGameOver();
+                triggerShake();
+                // Siapkan lembaran kertas SP / Mengulang yang berjatuhan
+                const labels = ['SURAT SP', 'MENGULANG', 'NILAI E', 'DROP OUT?'];
+                for (let i = 0; i < 14; i++) {
+                    state.cutscene.spPapers.push({
+                        x: 30 + Math.random() * (width - 60),
+                        y: -40 - Math.random() * 260,
+                        vy: 140 + Math.random() * 140,
+                        vx: (Math.random() - 0.5) * 45,
+                        rot: (Math.random() - 0.5) * 0.6,
+                        rotV: (Math.random() - 0.5) * 2.5,
+                        text: labels[i % labels.length]
+                    });
+                }
+            }
+            updateHUD();
+        }
+
+        function endGame(isGraduated = false) {
+            state.running = false;
+            state.paused = false;
+            state.cutscene = null;
+            pauseBtn.classList.add('hidden');
+            canvasFrame.classList.remove('fever-active');
+
+            let isNewRecord = false;
+            if (state.score > state.highScore) {
+                state.highScore = state.score;
+                localStorage.setItem(STORAGE_KEY, state.highScore.toString());
+                highScoreValEl.textContent = state.highScore;
+                isNewRecord = true;
+            }
+
+            const finalIpkStr = calculateIPK(state.score);
+            finalScoreEl.textContent = state.score;
+            finalIpkEl.textContent = finalIpkStr;
+
+            // Reset & re-trigger animasi stempel
+            endStampEl.classList.remove('stamp-badge');
+            void endStampEl.offsetWidth;
+            endStampEl.classList.add('stamp-badge');
+            setTimeout(() => audio.playStampThud(), 260);
+
+            if (isGraduated) {
+                endIconEl.textContent = '🎓';
+                endTitleEl.textContent = 'ADIT SAH SARJANA!';
+                endTitleEl.className = 'text-base font-extrabold text-emerald-700 uppercase leading-tight';
+                predicateTextEl.textContent = `Predikat: ${getPredicate(parseFloat(finalIpkStr))}`;
+                finalLevelEl.textContent = 'S.Kom';
+
+                endStampEl.textContent = 'SAH LULUS!';
+                endStampEl.className = 'stamp-badge absolute top-4 right-4 px-2.5 py-1 rounded-md font-mono-code font-extrabold text-xs uppercase pointer-events-none select-none border-emerald-600 text-emerald-700 bg-emerald-50/90';
+
+                endQuoteBoxEl.textContent = GRADUATION_QUOTES[Math.floor(Math.random() * GRADUATION_QUOTES.length)];
+                endQuoteBoxEl.className = 'mb-3 px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800 italic text-center';
+            } else {
+                endIconEl.textContent = '📉';
+                endTitleEl.textContent = 'ADIT KENA SP!';
+                endTitleEl.className = 'text-base font-extrabold text-rose-600 uppercase leading-tight';
+                predicateTextEl.textContent = `Status: Mengulang Semester ${state.level}`;
+                finalLevelEl.textContent = `SEM ${state.level}`;
+
+                endStampEl.textContent = 'KENA SP!';
+                endStampEl.className = 'stamp-badge absolute top-4 right-4 px-2.5 py-1 rounded-md font-mono-code font-extrabold text-xs uppercase pointer-events-none select-none border-rose-600 text-rose-700 bg-rose-50/90';
+
+                endQuoteBoxEl.textContent = FAIL_QUOTES[Math.floor(Math.random() * FAIL_QUOTES.length)];
+                endQuoteBoxEl.className = 'mb-3 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-800 italic text-center';
+            }
+
+            if (isNewRecord && state.score > 0) {
+                newRecordBadge.classList.remove('hidden');
+            } else {
+                newRecordBadge.classList.add('hidden');
+            }
+
+            const entries = Object.entries(state.caughtCounts);
+            if (entries.length === 0) {
+                matkulSummaryEl.innerHTML = `<span class="text-[11px] text-gray-400 italic">Belum ada mata kuliah lulus</span>`;
+            } else {
+                matkulSummaryEl.innerHTML = entries.map(([mk, count]) => `
+                    <span class="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        ${mk}: ${count}x
+                    </span>
+                `).join('');
+            }
+
+            gameOverOverlay.classList.remove('hidden');
+        }
+
+        startBtn.addEventListener('click', startGame);
+        restartBtn.addEventListener('click', startGame);
+
+        // --- 11. LOGIKA UPDATE & TABRAKAN ---
+        function update(dt) {
+            const width = canvasFrame.clientWidth;
+            const height = canvasFrame.clientHeight;
+
+            // --- JIKA SEDANG CUTSCENE LULUS / GAGAL ---
+            if (state.cutscene) {
+                const cs = state.cutscene;
+                cs.timer += dt;
+
+                if (cs.type === 'win') {
+                    // Adit meluncur ke tengah layar & membesar
+                    const targetX = width / 2;
+                    const targetY = height * 0.56;
+                    player.x += (targetX - player.x) * Math.min(1, dt * 6);
+                    player.y += (targetY - player.y) * Math.min(1, dt * 6);
+                    player.tilt = Math.sin(cs.timer * 8) * 0.08;
+                    player.eatScale += (1.35 - player.eatScale) * Math.min(1, dt * 5);
+
+                    // Topi Toga jatuh perlahan ke atas kepala Adit
+                    const targetTogaY = player.y - player.size * 0.62;
+                    if (cs.togaY < targetTogaY) {
+                        cs.togaY = Math.min(targetTogaY, cs.togaY + 240 * dt);
+                        if (cs.togaY >= targetTogaY) {
+                            cs.flashAlpha = 0.85;
+                            audio.playPowerup();
+                            createBurst(player.x, targetTogaY, '#f59e0b', 24);
+                        }
+                    }
+                    if (cs.flashAlpha > 0) {
+                        cs.flashAlpha = Math.max(0, cs.flashAlpha - dt * 1.8);
+                    }
+                } else {
+                    // Animasi Gagal: Adit pusing bergetar lalu merosot turun + hujan kertas SP
+                    player.tilt = Math.sin(cs.timer * 28) * 0.25;
+                    if (cs.timer > 0.55) {
+                        player.y += 170 * dt;
+                    }
+                    cs.spPapers.forEach(paper => {
+                        paper.y += paper.vy * dt;
+                        paper.x += paper.vx * dt;
+                        paper.rot += paper.rotV * dt;
+                    });
+                }
+
+                for (let i = state.particles.length - 1; i >= 0; i--) {
+                    const p = state.particles[i];
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.life -= dt;
+                    p.alpha = Math.max(0, p.life * 2);
+                    if (p.life <= 0) state.particles.splice(i, 1);
+                }
+
+                if (cs.timer >= cs.duration) {
+                    endGame(cs.type === 'win');
+                }
+                return;
+            }
+
+            state.gridOffset = (state.gridOffset + (32 + state.level * 5) * dt) % 36;
+
+            if (state.shieldTimer > 0) state.shieldTimer = Math.max(0, state.shieldTimer - dt);
+            if (state.speedBoostTimer > 0) state.speedBoostTimer = Math.max(0, state.speedBoostTimer - dt);
+            if (state.feverTimer > 0) state.feverTimer = Math.max(0, state.feverTimer - dt);
+
+            if (player.eatScale > 1) {
+                player.eatScale = Math.max(1, player.eatScale - dt * 2.4);
+            }
+
+            const currentSpeed = state.speedBoostTimer > 0 ? player.speed * 1.45 : player.speed;
+            const prevX = player.x;
+
+            if (keys.left) {
+                player.x -= currentSpeed * dt;
+            } else if (keys.right) {
+                player.x += currentSpeed * dt;
+            } else if (targetPointerX !== null) {
+                const diff = targetPointerX - player.x;
+                player.x += diff * Math.min(1, dt * (state.speedBoostTimer > 0 ? 22 : 16));
+            }
+
+            const halfSize = player.size / 2;
+            player.x = Math.max(halfSize + 6, Math.min(width - halfSize - 6, player.x));
+
+            player.vx = (player.x - prevX) / (dt || 0.016);
+            const targetTilt = Math.max(-0.18, Math.min(0.18, player.vx * 0.0003));
+            player.tilt += (targetTilt - player.tilt) * Math.min(1, dt * 15);
+
+            // Interval kemunculan item diperlambat agar nyaman dibaca
+            const baseInterval = state.feverTimer > 0
+                ? 0.42
+                : Math.max(0.58, 1.15 - (state.level - 1) * 0.06);
+
+            state.spawnTimer += dt;
+            if (state.spawnTimer >= baseInterval) {
+                state.spawnTimer = 0;
+                spawnItem();
+            }
+
+            const catchRadius = player.size * 0.45;
+
+            for (let i = state.items.length - 1; i >= 0; i--) {
+                const item = state.items[i];
+                item.y += item.vy * dt;
+                item.x += item.vx * dt;
+                item.rotation += item.rotSpeed * dt;
+
+                if (item.x - item.radius < 10) {
+                    item.x = 10 + item.radius;
+                    item.vx *= -1;
+                } else if (item.x + item.radius > width - 10) {
+                    item.x = width - 10 - item.radius;
+                    item.vx *= -1;
+                }
+
+                const dx = item.x - player.x;
+                const dy = item.y - player.y;
+                const dist = Math.hypot(dx, dy);
+
+                if (dist < catchRadius + item.radius * 0.82) {
+                    if (item.type === 'acc') {
+                        state.accCount++;
+                        state.score += 100;
+                        player.eatScale = 1.35;
+                        audio.playLevelUp();
+                        createBurst(item.x, item.y, '#10b981', 22);
+                        addFloatingText(item.x, item.y - 12, `✅ ACC DOSEN (${state.accCount}/${ACC_TARGET})!`, '#047857');
+                        updateHUD();
+
+                        if (state.accCount >= ACC_TARGET) {
+                            state.items.splice(i, 1);
+                            triggerCutscene('win');
+                            return;
+                        }
+
+                    } else if (item.type === 'matkul' || item.type === 'gold') {
+                        const isGold = item.type === 'gold';
+                        const rawName = item.label.replace('★ ', '');
+                        state.combo++;
+                        player.eatScale = isGold ? 1.32 : 1.22;
+
+                        if (state.combo === 10 && state.feverTimer <= 0) {
+                            state.feverTimer = 5.0;
+                            audio.playAmbisStart();
+                            state.items.forEach(other => {
+                                if (other.type === 'bolos') {
+                                    other.type = 'matkul';
+                                    other.label = getNextCourseName();
+                                    other.vx = 0;
+                                }
+                            });
+                            addFloatingText(width / 2, height * 0.42, '🔥 AMBIS MODE (2X SKOR)!', '#ea7d1e');
+                        }
+
+                        const basePts = isGold ? 25 : 10;
+                        const mult = state.feverTimer > 0 ? 2 : 1;
+                        const pts = basePts * mult;
+
+                        state.score += pts;
+                        state.caughtCounts[rawName] = (state.caughtCounts[rawName] || 0) + 1;
+
+                        audio.playCatch(state.combo, isGold);
+                        createBurst(item.x, item.y, isGold ? '#f59e0b' : '#10b981', isGold ? 20 : 12);
+                        addFloatingText(item.x, item.y - 10, `+${pts} ${rawName}`, isGold ? '#d97706' : '#059669');
+
+                        // Cek kenaikan semester berdasarkan rentang skor
+                        const newLevel = computeSemesterFromScore(state.score);
+                        if (newLevel > state.level) {
+                            state.level = newLevel;
+                            state.courseDeck = [];
+                            audio.playLevelUp();
+                            const semCourses = getCoursesForSemester(state.level);
+                            addFloatingText(width / 2, height * 0.34, `NAIK SEMESTER ${state.level}!`, '#ea7d1e');
+                            addFloatingText(width / 2, height * 0.41, `KRS: ${semCourses.slice(0, 3).join(', ')}`, '#047857');
+                        }
+
+                        // Cek apakah sudah waktunya masuk Sidang Skripsi Akhir
+                        if (!state.sidangMode && state.score >= SIDANG_TRIGGER_SCORE) {
+                            state.sidangMode = true;
+                            state.accCount = 0;
+                            audio.playAmbisStart();
+                            addFloatingText(width / 2, height * 0.32, '🎓 SIDANG SKRIPSI DIMULAI!', '#047857');
+                            addFloatingText(width / 2, height * 0.39, 'TANGKAP 3 STEMPEL ACC!', '#ea7d1e');
+                        }
+                        updateHUD();
+
+                    } else if (item.type === 'rokok') {
+                        state.speedBoostTimer = 6.5;
+                        audio.playPowerup();
+                        createBurst(item.x, item.y, '#f59e0b', 16);
+                        addFloatingText(item.x, item.y - 10, '🚬 GERAK CEPAT!', '#b45309');
+                        updateHUD();
+
+                    } else if (item.type === 'shield') {
+                        state.shieldTimer = 7.0;
+                        audio.playPowerup();
+                        createBurst(item.x, item.y, '#0ea5e9', 16);
+                        addFloatingText(item.x, item.y - 10, '🛡️ ABSEN AMAN!', '#0284c7');
+                        updateHUD();
+
+                    } else if (item.type === 'heal') {
+                        if (state.lives < state.maxLives) {
+                            state.lives++;
+                        } else {
+                            state.score += 20;
+                        }
+                        audio.playPowerup();
+                        createBurst(item.x, item.y, '#ec4899', 16);
+                        addFloatingText(item.x, item.y - 10, '+1 KEHADIRAN!', '#db2777');
+                        updateHUD();
+
+                    } else if (item.type === 'bolos') {
+                        if (state.shieldTimer > 0 || state.feverTimer > 0) {
+                            audio.playCatch(2);
+                            createBurst(item.x, item.y, '#0ea5e9', 14);
+                            addFloatingText(item.x, item.y - 10, 'DITANGKIS!', '#0284c7');
+                        } else {
+                            state.lives--;
+                            state.combo = 0;
+                            audio.playHit();
+                            triggerShake();
+                            createBurst(item.x, item.y, '#ef4444', 22);
+                            addFloatingText(item.x, item.y - 10, `KENA ${item.label}!`, '#dc2626');
+                            updateHUD();
+
+                            if (state.lives <= 0) {
+                                state.items.splice(i, 1);
+                                triggerCutscene('lose');
+                                return;
+                            }
+                        }
+                    }
+
+                    state.items.splice(i, 1);
+                    continue;
+                }
+
+                if (item.y - item.radius > height) {
+                    if (item.type === 'matkul' || item.type === 'gold') {
+                        state.combo = 0;
+                    }
+                    state.items.splice(i, 1);
+                }
+            }
+
+            if (state.feverTimer > 0 || state.speedBoostTimer > 0 || state.shieldTimer > 0) {
+                updateHUD();
+            }
+
+            for (let i = state.particles.length - 1; i >= 0; i--) {
+                const p = state.particles[i];
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.life -= dt;
+                p.alpha = Math.max(0, p.life * 2);
+                if (p.life <= 0) state.particles.splice(i, 1);
+            }
+
+            for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+                const ft = state.floatingTexts[i];
+                ft.y += ft.vy * dt;
+                ft.life -= dt;
+                ft.alpha = Math.max(0, ft.life * 1.2);
+                if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+            }
+        }
+
+        // --- 12. RENDER VISUAL DI CANVAS ---
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        function draw() {
+            const width = canvasFrame.clientWidth;
+            const height = canvasFrame.clientHeight;
+
+            ctx.fillStyle = state.feverTimer > 0 ? '#fffaf3' : '#f9fafb';
+            ctx.fillRect(0, 0, width, height);
+
+            // Grid Latar Belakang
+            ctx.strokeStyle = state.feverTimer > 0 ? 'rgba(234, 125, 30, 0.12)' : 'rgba(156, 163, 175, 0.16)';
+            ctx.lineWidth = 1;
+            const gridSize = 36;
+            for (let x = 0; x < width; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, height);
+                ctx.stroke();
+            }
+            for (let y = state.gridOffset - gridSize; y < height; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(width, y);
+                ctx.stroke();
+            }
+
+            // Item Jatuh
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            state.items.forEach(item => {
+                ctx.save();
+                ctx.translate(item.x, item.y);
+
+                if (item.type === 'matkul' || item.type === 'gold') {
+                    const isGold = item.type === 'gold';
+                    ctx.font = '800 10.5px "Plus Jakarta Sans", sans-serif';
+                    const textWidth = ctx.measureText(item.label).width;
+                    const w = Math.max(54, textWidth + 20);
+                    const h = 30;
+
+                    ctx.fillStyle = 'rgba(0,0,0,0.08)';
+                    drawRoundedRect(ctx, -w / 2, -h / 2 + 3, w, h, 8);
+                    ctx.fill();
+
+                    ctx.fillStyle = isGold ? '#f59e0b' : '#10b981';
+                    ctx.strokeStyle = isGold ? '#b45309' : '#047857';
+                    ctx.lineWidth = 2;
+                    drawRoundedRect(ctx, -w / 2, -h / 2, w, h, 8);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillText(item.label, 0, 0.5);
+
+                } else if (item.type === 'bolos') {
+                    ctx.rotate(item.rotation);
+                    const r = 24;
+
+                    ctx.fillStyle = '#ef4444';
+                    ctx.strokeStyle = '#991b1b';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    const spikes = 8;
+                    for (let s = 0; s < spikes * 2; s++) {
+                        const rad = s % 2 === 0 ? r : r * 0.72;
+                        const a = (s * Math.PI) / spikes;
+                        const px = Math.cos(a) * rad;
+                        const py = Math.sin(a) * rad;
+                        if (s === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.rotate(-item.rotation);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText(item.label, 0, 1);
+
+                } else if (item.type === 'rokok') {
+                    // Kartu Bonus Rokok (Speed Boost)
+                    const w = 78, h = 30;
+                    ctx.fillStyle = '#fef3c7';
+                    ctx.strokeStyle = '#d97706';
+                    ctx.lineWidth = 2;
+                    drawRoundedRect(ctx, -w / 2, -h / 2, w, h, 8);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Ilustrasi Batang Rokok Mini di sisi kiri
+                    ctx.fillStyle = '#d97706'; // Filter oranye
+                    ctx.fillRect(-30, -3.5, 6, 7);
+                    ctx.fillStyle = '#ffffff'; // Batang putih
+                    ctx.fillRect(-24, -3.5, 11, 7);
+                    ctx.fillStyle = '#ef4444'; // Bara api merah
+                    ctx.fillRect(-13, -3.5, 2.5, 7);
+
+                    ctx.fillStyle = '#92400e';
+                    ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('ROKOK', 11, 0.5);
+
+                } else if (item.type === 'shield') {
+                    const w = 74, h = 30;
+                    ctx.fillStyle = '#e0f2fe';
+                    ctx.strokeStyle = '#0284c7';
+                    ctx.lineWidth = 2;
+                    drawRoundedRect(ctx, -w / 2, -h / 2, w, h, 8);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#0369a1';
+                    ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText(item.label, 0, 0.5);
+
+                } else if (item.type === 'heal') {
+                    const w = 74, h = 30;
+                    ctx.fillStyle = '#fce7f3';
+                    ctx.strokeStyle = '#db2777';
+                    ctx.lineWidth = 2;
+                    drawRoundedRect(ctx, -w / 2, -h / 2, w, h, 8);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#9d174d';
+                    ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText(item.label, 0, 0.5);
+
+                } else if (item.type === 'acc') {
+                    const w = 104, h = 34;
+                    ctx.fillStyle = '#059669';
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 2.5;
+                    drawRoundedRect(ctx, -w / 2, -h / 2, w, h, 9);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '800 10.5px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText(item.label, 0, 0.5);
+                }
+
+                ctx.restore();
+            });
+
+            // Partikel
+            state.particles.forEach(p => {
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            // Karakter Pemain Adit (aditmangap.png) — hanya tampil saat game berjalan
+            if (state.running) {
+                ctx.save();
+                ctx.translate(player.x, player.y);
+
+                if (state.shieldTimer > 0) {
+                    ctx.strokeStyle = '#0284c7';
+                    ctx.fillStyle = 'rgba(14, 165, 233, 0.14)';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, player.size * 0.62, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                if (state.feverTimer > 0 || state.speedBoostTimer > 0) {
+                    ctx.strokeStyle = '#ea7d1e';
+                    ctx.lineWidth = 2.5;
+                    ctx.setLineDash([5, 4]);
+                    ctx.beginPath();
+                    ctx.arc(0, 0, player.size * 0.58, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+
+                ctx.rotate(player.tilt);
+                ctx.scale(player.eatScale, player.eatScale);
+
+                if (aditSprite.loaded && aditSprite.image) {
+                    const img = aditSprite.image;
+                    const aspect = (img.width && img.height) ? (img.width / img.height) : 1;
+                    const drawW = player.size;
+                    const drawH = player.size / aspect;
+                    ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+                } else {
+                    const r = player.size * 0.42;
+                    ctx.fillStyle = '#ea7d1e';
+                    ctx.strokeStyle = '#1f2937';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('ADIT', 0, 1);
+                }
+
+                ctx.restore();
+            }
+
+            // --- GAMBAR ELEMEN CUTSCENE (TOGA WISUDA / KERTAS SP) ---
+            if (state.cutscene) {
+                const cs = state.cutscene;
+                if (cs.type === 'win') {
+                    // Gambar Topi Toga Wisuda di atas kepala Adit
+                    ctx.save();
+                    ctx.translate(player.x, cs.togaY);
+                    // Papan Toga (Belah ketupat hitam)
+                    ctx.fillStyle = '#111827';
+                    ctx.strokeStyle = '#fbbf24';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -18);
+                    ctx.lineTo(44, 0);
+                    ctx.lineTo(0, 18);
+                    ctx.lineTo(-44, 0);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Kuncir Emas Toga
+                    ctx.strokeStyle = '#f59e0b';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(30, 8);
+                    ctx.lineTo(30, 26);
+                    ctx.stroke();
+
+                    // Banner Wisuda di bawah Adit
+                    ctx.fillStyle = '#047857';
+                    drawRoundedRect(ctx, -115, player.size * 0.85, 230, 34, 10);
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('🎓 LULUS SIDANG SKRIPSI!', 0, player.size * 0.85 + 17);
+                    ctx.restore();
+
+                    // Efek Flash Kamera Wisuda
+                    if (cs.flashAlpha > 0) {
+                        ctx.fillStyle = `rgba(255, 255, 255, ${cs.flashAlpha})`;
+                        ctx.fillRect(0, 0, width, height);
+                    }
+                } else {
+                    // Kertas-kertas SP yang berjatuhan
+                    cs.spPapers.forEach(paper => {
+                        ctx.save();
+                        ctx.translate(paper.x, paper.y);
+                        ctx.rotate(paper.rot);
+                        ctx.fillStyle = '#fff1f2';
+                        ctx.strokeStyle = '#e11d48';
+                        ctx.lineWidth = 2;
+                        drawRoundedRect(ctx, -42, -16, 84, 32, 5);
+                        ctx.fill();
+                        ctx.stroke();
+                        ctx.fillStyle = '#be123c';
+                        ctx.font = '800 9.5px "JetBrains Mono", monospace';
+                        ctx.fillText(paper.text, 0, 1);
+                        ctx.restore();
+                    });
+                }
+            }
+
+            // Teks Melayang
+            state.floatingTexts.forEach(ft => {
+                ctx.save();
+                ctx.globalAlpha = ft.alpha;
+                ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+            });
+        }
+
+        // --- 13. LOOP UTAMA ANIMASI ---
+        function gameLoop(timestamp) {
+            if (!state.running || state.paused) return;
+            const dt = Math.min(0.05, (timestamp - state.lastTime) / 1000);
+            state.lastTime = timestamp;
+
+            update(dt);
+            draw();
+
+            if (state.running && !state.paused) {
+                requestAnimationFrame(gameLoop);
+            }
+        }
+
+        // Render tampilan awal saat halaman pertama kali dimuat
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            draw();
+        });
+    </script>
+</body>
+</html>
